@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Добрая Мастерская — Ручная работа с душой</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #fdf6ec;
+  --warm: #f5ebe0;
+  --brown: #6b4226;
+  --brown-light: #a0663a;
+  --accent: #d4845a;
+  --green: #5a7a4e;
+  --green-light: #7a9e6b;
+  --text: #2d1f13;
+  --text-light: #6b5040;
+  --white: #fff;
+  --shadow: 0 4px 24px rgba(107,66,38,0.12);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ===================== HEADER ===================== */
+header {
+  background: var(--white);
+  box-shadow: 0 2px 16px rgba(107,66,38,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--brown));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(212,132,90,0.35);
+}
+
+.logo-text { line-height: 1.1; }
+.logo-text strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--brown);
+}
+.logo-text span {
+  font-size: 11px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+nav { display: flex; gap: 8px; align-items: center; }
+
+nav a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+nav a:hover { background: var(--warm); color: var(--brown); }
+
+.btn-cart {
+  background: var(--accent);
+  color: var(--white) !important;
+  border-radius: 10px !important;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(212,132,90,0.35);
+}
+
+.btn-cart:hover { background: var(--brown) !important; transform: translateY(-1px); }
+
+.cart-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  background: var(--brown);
+  color: #fff;
+  font-size: 10px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  background: linear-gradient(135deg, var(--warm) 0%, #eedfc9 100%);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(212,132,90,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(90,122,78,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(212,132,90,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(212,132,90,0.3);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  color: var(--brown);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero h1 em { color: var(--accent); font-style: italic; }
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-light);
+  margin-bottom: 36px;
+  font-weight: 300;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.25s;
+  font-family: 'Nunito', sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--brown-light));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(212,132,90,0.4);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,132,90,0.5); }
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--brown);
+  border: 2px solid var(--accent);
+}
+
+.btn-secondary:hover { background: var(--warm); transform: translateY(-2px); }
+
+/* decorative items */
+.hero-deco {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.deco-item {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.deco-item span:first-child { font-size: 22px; }
+
+/* ===================== SECTION ===================== */
+.section { padding: 70px 24px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+.section-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-head .label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--brown);
+}
+
+.section-head p {
+  color: var(--text-light);
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* ===================== CATALOG ===================== */
+#catalog { background: var(--white); }
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--warm);
+  color: var(--text-light);
+  font-family: 'Nunito', sans-serif;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(107,66,38,0.18);
+}
+
+.product-img {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  background: linear-gradient(135deg, var(--warm), #e8d5be);
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.product-badge.new { background: var(--accent); }
+.product-badge.sale { background: #c0392b; }
+
+.product-info { padding: 18px; }
+
+.product-cat {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.product-price .old {
+  font-size: 13px;
+  color: var(--text-light);
+  text-decoration: line-through;
+  font-weight: 400;
+  display: block;
+}
+
+.btn-add {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+
+.btn-add:hover { background: var(--brown); transform: scale(1.05); }
+
+/* ===================== ABOUT ===================== */
+#about { background: var(--warm); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+@media(max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+
+.about-visual {
+  background: linear-gradient(135deg, var(--cream), #e8d5be);
+  border-radius: 24px;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-visual::after {
+  content: '✦';
+  position: absolute;
+  bottom: 20px; right: 20px;
+  font-size: 40px;
+  color: var(--accent);
+  opacity: 0.4;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.5vw, 38px);
+  color: var(--brown);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.about-text p {
+  color: var(--text-light);
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.value-item {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.value-item .icon { font-size: 22px; }
+.value-item h4 { font-size: 13px; font-weight: 700; color: var(--brown); }
+.value-item p { font-size: 12px; color: var(--text-light); }
+
+/* ===================== ORDER FORM ===================== */
+#order { background: var(--cream); }
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media(max-width: 800px) { .order-grid { grid-template-columns: 1fr; } }
+
+.form-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+
+.form-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--brown);
+  margin-bottom: 24px;
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 2px solid #e8d5be;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  transition: border-color 0.2s;
+  outline: none;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  background: var(--white);
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+@media(max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--brown-light));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.25s;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 16px rgba(212,132,90,0.4);
+}
+
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,132,90,0.5); }
+
+.order-info { display: flex; flex-direction: column; gap: 20px; }
+
+.info-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.info-card .ic-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--warm), #e8d5be);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.info-card h4 { font-size: 15px; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+.info-card p { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+/* ===================== CART MODAL ===================== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(45,31,19,0.5);
+  z-index: 200;
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.active { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px;
+  width: 90%;
+  max-width: 480px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(45,31,19,0.3);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border: none;
+  background: var(--warm);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--brown);
+  transition: all 0.2s;
+}
+
+.modal-close:hover { background: var(--accent); color: #fff; }
+
+.modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--brown);
+  margin-bottom: 20px;
+}
+
+.cart-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--cream);
+  border-radius: 12px;
+}
+
+.cart-item-icon { font-size: 30px; }
+
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 14px; font-weight: 700; color: var(--brown); }
+.cart-item-info p { font-size: 12px; color: var(--text-light); }
+
+.cart-item-price { font-weight: 700; color: var(--accent); font-size: 15px; }
+
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.cart-item-remove:hover { color: #c0392b; }
+
+.cart-total {
+  border-top: 2px dashed var(--warm);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cart-total strong { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--brown); }
+
+.empty-cart { text-align: center; padding: 30px; color: var(--text-light); font-size: 15px; }
+.empty-cart .ec-icon { font-size: 50px; margin-bottom: 12px; }
+
+/* ===================== TOAST ===================== */
+.toast {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: var(--green);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transform: translateX(200px);
+  opacity: 0;
+  transition: all 0.4s;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast.show { transform: translateX(0); opacity: 1; }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--brown);
+  color: rgba(255,255,255,0.8);
+  padding: 50px 24px 30px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+@media(max-width: 700px) { .footer-inner { grid-template-columns: 1fr; } }
+
+.footer-brand h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.footer-brand p { font-size: 14px; line-height: 1.7; }
+
+.footer-col h4 {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--white); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom p { font-size: 13px; }
+
+.social-links { display: flex; gap: 10px; }
+
+.social-links a {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.2s;
+  color: white;
+}
+
+.social-links a:hover { background: var(--accent); }
+
+/* ===================== RESPONSIVE NAV ===================== */
+@media(max-width: 680px) {
+  nav .nav-link { display: none; }
+}
+
+/* ===================== SUCCESS MESSAGE ===================== */
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 30px;
+}
+
+.success-msg .s-icon { font-size: 60px; margin-bottom: 16px; }
+.success-msg h3 { font-family: 'Playfair Display', serif; color: var(--green); font-size: 24px; margin-bottom: 10px; }
+.success-msg p { color: var(--text-light); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">
+        <strong>Добрая Мастерская</strong>
+        <span>Ручная работа с любовью</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#catalog" class="nav-link">Каталог</a>
+      <a href="#about" class="nav-link">О нас</a>
+      <a href="#order" class="nav-link">Заказать</a>
+      <a href="#" class="btn btn-cart" onclick="openCart(event)" style="padding:8px 16px; font-size:14px; font-weight:700; color:#fff; text-decoration:none; border-radius:10px;">
+        🛒 Корзина
+        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🌿 Каждая вещь сделана с душой</div>
+    <h1>Добрая<br><em>Мастерская</em></h1>
+    <p>Уютные изделия ручной работы — для вашего дома, близких и особых моментов жизни</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+      <a href="#order" class="btn btn-secondary">Сделать заказ</a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-item"><span>🎨</span><span>100% ручная работа</span></div>
+      <div class="deco-item"><span>📦</span><span>Доставка по России</span></div>
+      <div class="deco-item"><span>💝</span><span>Подарочная упаковка</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="section" id="catalog">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="label">✦ Наши изделия</div>
+      <h2>Каталог товаров</h2>
+      <p>Выбирайте и добавляйте в корзину — мы сделаем всё с любовью</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">Все товары</button>
+      <button class="filter-btn" onclick="filterProducts('ceramics', this)">🏺 Керамика</button>
+      <button class="filter-btn" onclick="filterProducts('textile', this)">🧵 Текстиль</button>
+      <button class="filter-btn" onclick="filterProducts('decor', this)">🌸 Декор</button>
+      <button class="filter-btn" onclick="filterProducts('candles', this)">🕯️ Свечи</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">🏡</div>
+      <div class="about-text">
+        <h2>Мастерская, где живёт тепло</h2>
+        <p>Добрая Мастерская — это небольшое семейное дело, где каждое изделие создаётся вручную с вниманием к каждой детали. Мы верим, что вещи, сделанные с любовью, приносят радость и уют в дом.</p>
+        <p>Работаем с натуральными материалами: глина, лён, хлопок, воск, дерево. Каждый товар уникален — ни одна вещь не повторяется в точности.</p>
+        <div class="values">
+          <div class="value-item">
+            <div class="icon">🌿</div>
+            <div><h4>Натуральное</h4><p>Только природные материалы</p></div>
+          </div>
+          <div class="value-item">
+            <div class="icon">❤️</div>
+            <div><h4>С душой</h4><p>Каждое изделие уникально</p></div>
+          </div>
+          <div class="value-item">
+            <div class="icon">⚡</div>
+            <div><h4>Быстро</h4><p>Готовые товары — 1-3 дня</p></div>
+          </div>
+          <div class="value-item">
+            <div class="icon">🎁</div>
+            <div><h4>На заказ</h4><p>Персонализация и гравировка</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="section" id="order">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="label">✦ Оформление</div>
+      <h2>Сделать заказ</h2>
+      <p>Заполните форму и мы свяжемся с вами в течение часа</p>
+    </div>
+    <div class="order-grid">
+      <div class="form-card">
+        <h3>Форма заказа</h3>
+        <div id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ваше имя *</label>
+              <input type="text" id="name" placeholder="Анна" />
+            </div>
+            <div class="form-group">
+              <label>Телефон *</label>
+              <input type="tel" id="phone" placeholder="+7 999 123 45 67" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="anna@mail.ru" />
+          </div>
+          <div class="form-group">
+            <label>Что вас интересует?</label>
+            <select id="product">
+              <option value="">— выберите категорию —</option>
+              <option>Керамическая посуда</option>
+              <option>Льняной текстиль</option>
+              <option>Свечи ручной работы</option>
+              <option>Декор для интерьера</option>
+              <option>Подарочный набор</option>
+              <option>Индивидуальный заказ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ваш комментарий</label>
+            <textarea id="comment" rows="4" placeholder="Расскажите подробнее о том, что хотите. Можно указать цвет, размер, повод для подарка..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Способ доставки</label>
+            <select id="delivery">
+              <option>Самовывоз</option>
+              <option>Почта России</option>
+              <option>СДЭК</option>
+              <option>Яндекс Доставка</option>
+            </select>
+          </div>
+          <button class="btn-submit" onclick="submitOrder()">💝 Отправить заказ</button>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="s-icon">🎉</div>
+          <h3>Заказ принят!</h3>
+          <p>Спасибо, <span id="thanksName"></span>! Мы свяжемся с вами в ближайшее время.</p>
+        </div>
+      </div>
+
+      <div class="order-info">
+        <div class="info-card">
+          <div class="ic-icon">📱</div>
+          <div>
+            <h4>Свяжитесь с нами</h4>
+            <p>WhatsApp / Telegram: <strong>+7 999 123 45 67</strong><br>
+            Пн–Сб: 9:00 – 20:00</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">📦</div>
+          <div>
+            <h4>Доставка</h4>
+            <p>По всей России. Готовые товары — 1–3 дня. Изделия на заказ — 5–14 дней в зависимости от сложности.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">💳</div>
+          <div>
+            <h4>Оплата</h4>
+            <p>Карта, перевод по СБП, наличные при самовывозе. Предоплата 50% для индивидуальных заказов.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">🔄</div>
+          <div>
+            <h4>Возврат и обмен</h4>
+            <p>Если изделие пришло повреждённым — заменим или вернём деньги. Ваш комфорт — наш приоритет.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>🌿 Добрая Мастерская</h3>
+      <p>Создаём изделия ручной работы с любовью и вниманием к каждой детали. Каждая наша вещь — маленькое произведение искусства.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О мастерской</a>
+      <a href="#order">Сделать заказ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="#">📱 +7 999 123 45 67</a>
+      <a href="#">📧 hello@dobraya.ru</a>
+      <a href="#">📍 Ваш город</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Добрая Мастерская. Все права защищены.</p>
+    <div class="social-links">
+      <a href="#" title="ВКонтакте">ВК</a>
+      <a href="#" title="Telegram">✈</a>
+      <a href="#" title="Instagram">📷</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART MODAL -->
+<div class="overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="modal" id="cartModal">
+    <button class="modal-close" onclick="closeCart()">✕</button>
+    <h3>🛒 Ваша корзина</h3>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ <span id="toastMsg"></span></div>
+
+<script>
+// ===================== PRODUCTS DATA =====================
+const products = [
+  { id: 1, name: 'Кружка «Утренний туман»', cat: 'ceramics', icon: '🏺', price: 850, desc: 'Керамическая кружка ручной лепки, 350мл. Серо-голубая глазурь.', badge: 'new' },
+  { id: 2, name: 'Пиала «Лесная»', cat: 'ceramics', icon: '🥣', price: 650, desc: 'Небольшая миска для завтраков и снеков. Тёплые охровые тона.', badge: null },
+  { id: 3, name: 'Льняная скатерть', cat: 'textile', icon: '🧵', price: 1800, desc: '100% лён, размер 140×200 см. Мягкая, естественной фактуры.', badge: null },
+  { id: 4, name: 'Подушка «Уют»', cat: 'textile', icon: '🛋️', price: 1200, desc: 'Льняная наволочка с вышивкой, 40×40 см. Наполнитель в комплекте.', badge: 'sale', oldPrice: 1500 },
+  { id: 5, name: 'Свеча «Лаванда»', cat: 'candles', icon: '🕯️', price: 490, desc: 'Натуральный соевый воск, аромат лаванды. Горит 40+ часов.', badge: 'new' },
+  { id: 6, name: 'Свечи «Лес»', cat: 'candles', icon: '🌲', price: 890, desc: 'Набор из 3 свечей с ароматами пихты, кедра и мха.', badge: null },
+  { id: 7, name: 'Венок декоративный', cat: 'decor', icon: '🌸', price: 1600, desc: 'Из сухоцветов и лозы. Диаметр 30 см. Каждый уникален.', badge: null },
+  { id: 8, name: 'Ключница «Дом»', cat: 'decor', icon: '🔑', price: 750, desc: 'Деревянная ключница с росписью. 5 крючков, настенное крепление.', badge: null },
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+// ===================== RENDER PRODUCTS =====================
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-cat="${p.cat}">
+      <div class="product-img">
+        ${p.icon}
+        ${p.badge ? `<div class="product-badge ${p.badge}">${p.badge === 'new' ? 'Новинка' : 'Скидка'}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${catName(p.cat)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.oldPrice ? `<span class="old">${p.oldPrice} ₽</span>` : ''}
+            ${p.price} ₽
+          </div>
+          <button class="btn-add" onclick="addToCart(${p.id})">В корзину</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function catName(c) {
+  return { ceramics: '🏺 Керамика', textile: '🧵 Текстиль', candles: '🕯️ Свечи', decor: '🌸 Декор' }[c] || c;
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ===================== CART =====================
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartBadge();
+  showToast(`${product.icon} «${product.name}» добавлен в корзину`);
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById('cartBadge');
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  badge.textContent = total;
+  badge.style.display = total > 0 ? 'flex' : 'none';
+}
+
+function openCart(e) {
+  e.preventDefault();
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('active');
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('active');
+}
+
+function closeCartOutside(e) {
+  if (e.target === document.getElementById('cartOverlay')) closeCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartBadge();
+  renderCart();
+}
+
+function renderCart() {
+  const el = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    el.innerHTML = `<div class="empty-cart"><div class="ec-icon">🛒</div><p>Корзина пуста. Выберите что-нибудь в каталоге!</p></div>`;
+    return;
+  }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  el.innerHTML = `
+    <div class="cart-list">
+      ${cart.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${i.icon}</div>
+          <div class="cart-item-info">
+            <h4>${i.name}</h4>
+            <p>${i.price} ₽ × ${i.qty} шт.</p>
+          </div>
+          <div class="cart-item-price">${i.price * i.qty} ₽</div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i.id})">✕</button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="cart-total">
+      <span style="color:var(--text-light); font-size:15px;">Итого:</span>
+      <strong>${total.toLocaleString('ru')} ₽</strong>
+    </div>
+    <button class="btn-submit" onclick="checkoutFromCart()">💝 Оформить заказ</button>
+  `;
+}
+
+function checkoutFromCart() {
+  closeCart();
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+  showToast('Заполните форму для оформления заказа');
+}
+
+// ===================== ORDER =====================
+function submitOrder() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  if (!name) { alert('Пожалуйста, введите ваше имя'); return; }
+  if (!phone) { alert('Пожалуйста, введите телефон'); return; }
+  document.getElementById('orderForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('thanksName').textContent = name;
+  cart = [];
+  updateCartBadge();
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===================== INIT =====================
+renderProducts('all');
+</script>
+</body>
+</html>
